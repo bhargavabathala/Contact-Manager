@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: contacts
+    description: Phonebook contacts
 paths:
   /healthz:
     get:
@@ -24,6 +26,137 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /contacts:
+    get:
+      operationId: listContacts
+      tags: [contacts]
+      summary: List all contacts
+      parameters:
+        - in: query
+          name: search
+          required: false
+          schema:
+            type: string
+          description: Optional case-insensitive search across name, mobile, email
+      responses:
+        "200":
+          description: List of contacts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Contact"
+    post:
+      operationId: createContact
+      tags: [contacts]
+      summary: Create a new contact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Created contact
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contact"
+  /contacts/stats:
+    get:
+      operationId: getContactStats
+      tags: [contacts]
+      summary: Phonebook summary stats
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactStats"
+  /contacts/recent:
+    get:
+      operationId: getRecentContacts
+      tags: [contacts]
+      summary: Recently added contacts
+      parameters:
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            default: 5
+      responses:
+        "200":
+          description: Recent contacts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Contact"
+  /contacts/{id}:
+    get:
+      operationId: getContact
+      tags: [contacts]
+      summary: Get a contact
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Contact
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contact"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateContact
+      tags: [contacts]
+      summary: Update a contact
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "200":
+          description: Updated contact
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contact"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteContact
+      tags: [contacts]
+      summary: Delete a contact
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
 components:
   schemas:
     HealthStatus:
@@ -33,4 +166,99 @@ components:
           type: string
       required:
         - status
-
+    ContactInput:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        address:
+          type: string
+        fatherName:
+          type: string
+        motherName:
+          type: string
+        mobileNo:
+          type: string
+          minLength: 1
+        sex:
+          type: string
+          enum: [male, female, other, unspecified]
+        email:
+          type: string
+        citizenNo:
+          type: string
+      required:
+        - name
+        - mobileNo
+    Contact:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        address:
+          type: string
+        fatherName:
+          type: string
+        motherName:
+          type: string
+        mobileNo:
+          type: string
+        sex:
+          type: string
+        email:
+          type: string
+        citizenNo:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - address
+        - fatherName
+        - motherName
+        - mobileNo
+        - sex
+        - email
+        - citizenNo
+        - createdAt
+        - updatedAt
+    ContactStats:
+      type: object
+      properties:
+        total:
+          type: integer
+        byInitial:
+          type: array
+          items:
+            type: object
+            properties:
+              letter:
+                type: string
+              count:
+                type: integer
+            required: [letter, count]
+        bySex:
+          type: array
+          items:
+            type: object
+            properties:
+              sex:
+                type: string
+              count:
+                type: integer
+            required: [sex, count]
+        addedThisWeek:
+          type: integer
+      required:
+        - total
+        - byInitial
+        - bySex
+        - addedThisWeek

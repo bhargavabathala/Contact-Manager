@@ -8,3 +8,68 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type ContactInputSex =
+  (typeof ContactInputSex)[keyof typeof ContactInputSex];
+
+export const ContactInputSex = {
+  male: "male",
+  female: "female",
+  other: "other",
+  unspecified: "unspecified",
+} as const;
+
+export interface ContactInput {
+  /** @minLength 1 */
+  name: string;
+  address?: string;
+  fatherName?: string;
+  motherName?: string;
+  /** @minLength 1 */
+  mobileNo: string;
+  sex?: ContactInputSex;
+  email?: string;
+  citizenNo?: string;
+}
+
+export interface Contact {
+  id: number;
+  name: string;
+  address: string;
+  fatherName: string;
+  motherName: string;
+  mobileNo: string;
+  sex: string;
+  email: string;
+  citizenNo: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type ContactStatsByInitialItem = {
+  letter: string;
+  count: number;
+};
+
+export type ContactStatsBySexItem = {
+  sex: string;
+  count: number;
+};
+
+export interface ContactStats {
+  total: number;
+  byInitial: ContactStatsByInitialItem[];
+  bySex: ContactStatsBySexItem[];
+  addedThisWeek: number;
+}
+
+export type ListContactsParams = {
+  /**
+   * Optional case-insensitive search across name, mobile, email
+   */
+  search?: string;
+};
+
+export type GetRecentContactsParams = {
+  limit?: number;
+};

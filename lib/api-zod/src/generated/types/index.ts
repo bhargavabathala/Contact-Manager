@@ -6,4 +6,12 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./contact";
+export * from "./contactInput";
+export * from "./contactInputSex";
+export * from "./contactStats";
+export * from "./contactStatsByInitialItem";
+export * from "./contactStatsBySexItem";
+export * from "./getRecentContactsParams";
 export * from "./healthStatus";
+export * from "./listContactsParams";

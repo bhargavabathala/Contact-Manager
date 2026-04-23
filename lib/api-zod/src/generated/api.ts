@@ -14,3 +14,149 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary List all contacts
+ */
+export const ListContactsQueryParams = zod.object({
+  search: zod.coerce
+    .string()
+    .optional()
+    .describe("Optional case-insensitive search across name, mobile, email"),
+});
+
+export const ListContactsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  address: zod.string(),
+  fatherName: zod.string(),
+  motherName: zod.string(),
+  mobileNo: zod.string(),
+  sex: zod.string(),
+  email: zod.string(),
+  citizenNo: zod.string(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+export const ListContactsResponse = zod.array(ListContactsResponseItem);
+
+/**
+ * @summary Create a new contact
+ */
+
+export const CreateContactBody = zod.object({
+  name: zod.string().min(1),
+  address: zod.string().optional(),
+  fatherName: zod.string().optional(),
+  motherName: zod.string().optional(),
+  mobileNo: zod.string().min(1),
+  sex: zod.enum(["male", "female", "other", "unspecified"]).optional(),
+  email: zod.string().optional(),
+  citizenNo: zod.string().optional(),
+});
+
+/**
+ * @summary Phonebook summary stats
+ */
+export const GetContactStatsResponse = zod.object({
+  total: zod.number(),
+  byInitial: zod.array(
+    zod.object({
+      letter: zod.string(),
+      count: zod.number(),
+    }),
+  ),
+  bySex: zod.array(
+    zod.object({
+      sex: zod.string(),
+      count: zod.number(),
+    }),
+  ),
+  addedThisWeek: zod.number(),
+});
+
+/**
+ * @summary Recently added contacts
+ */
+export const getRecentContactsQueryLimitDefault = 5;
+
+export const GetRecentContactsQueryParams = zod.object({
+  limit: zod.coerce.number().default(getRecentContactsQueryLimitDefault),
+});
+
+export const GetRecentContactsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  address: zod.string(),
+  fatherName: zod.string(),
+  motherName: zod.string(),
+  mobileNo: zod.string(),
+  sex: zod.string(),
+  email: zod.string(),
+  citizenNo: zod.string(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+export const GetRecentContactsResponse = zod.array(
+  GetRecentContactsResponseItem,
+);
+
+/**
+ * @summary Get a contact
+ */
+export const GetContactParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetContactResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  address: zod.string(),
+  fatherName: zod.string(),
+  motherName: zod.string(),
+  mobileNo: zod.string(),
+  sex: zod.string(),
+  email: zod.string(),
+  citizenNo: zod.string(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Update a contact
+ */
+export const UpdateContactParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateContactBody = zod.object({
+  name: zod.string().min(1),
+  address: zod.string().optional(),
+  fatherName: zod.string().optional(),
+  motherName: zod.string().optional(),
+  mobileNo: zod.string().min(1),
+  sex: zod.enum(["male", "female", "other", "unspecified"]).optional(),
+  email: zod.string().optional(),
+  citizenNo: zod.string().optional(),
+});
+
+export const UpdateContactResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  address: zod.string(),
+  fatherName: zod.string(),
+  motherName: zod.string(),
+  mobileNo: zod.string(),
+  sex: zod.string(),
+  email: zod.string(),
+  citizenNo: zod.string(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a contact
+ */
+export const DeleteContactParams = zod.object({
+  id: zod.coerce.number(),
+});
