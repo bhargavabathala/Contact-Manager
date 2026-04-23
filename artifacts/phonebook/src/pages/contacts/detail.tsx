@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, cloneElement, type ReactElement } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -164,11 +164,11 @@ export default function ContactDetail() {
   );
 }
 
-function DetailRow({ icon, label, value }: { icon: React.ReactNode, label: string, value: string }) {
+function DetailRow({ icon, label, value }: { icon: ReactElement<{ className?: string }>, label: string, value: string }) {
   return (
     <div className="flex gap-4 items-start group">
       <div className="bg-secondary/50 p-2 rounded-lg text-muted-foreground group-hover:text-primary transition-colors">
-        {React.cloneElement(icon as React.ReactElement, { className: "w-5 h-5" })}
+        {cloneElement(icon, { className: "w-5 h-5" })}
       </div>
       <div>
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
